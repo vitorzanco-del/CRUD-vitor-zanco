@@ -1,56 +1,67 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--aqui vai ficar o título da página -->
     <title>Achados e Perdidos - Escola</title>
+    <!--esses comonados são o css é para deixar o site mais bonito vai estilizar o site.-->
     <style>
-    body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px;}
-   form { display: grid; gap: 10px; background: #f4f6f9; padding: 15px; border-radius: 8px;
-margin-botton: 25px; }
-    input, button { padding: 8px; font-size: 14px; }
-    button { cursor: pointer; background: #0f2c59; color: white; border: none; border-radius: 4px;
-}
-  table { width: 100%; border-collapse: collapse; }
-  th, td { border: 1px solid #ccc; padding: 8 px; text-align: left;}
-  th { background: #0f2c59; color: white;}
-  </style>
+        /* Estilos básicos para o formulário e tabela */
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
+        /* Deixa a tabela organizada, com espaço entre os campos e um fundo claro. */
+        form { display: grid; gap: 10px; background: #f4f6f9; padding: 15px; border-radius: 8px; 
+            margin-bottom: 25px; }
+        /*aqui muda o tamnho do botão  */
+        input, button { padding: 8px; font-size: 14px; }
+        /* Deixa o botão com uma cor de fundo azul escuro e texto branco. */
+        button { cursor: pointer; background: #0f2c59; color: white; border: none; border-radius: 4px; 
+        }
+
+        table { width: 100%; border-collapse: collapse; }
+        /* Deixa a tabela organizada*/
+        table { width: 100%; border-collapse: collapse; }   
+        /* Adiciona bordas */
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        /* Deixa o cabeçalho da tabela com letras brancas*/
+        th { background: #0f2c59; color: white; }
+    </style>
 </head>
 <body>
-  
-<h1> sistema de Achados e Perdidos</h1>
+    <h1>Sistema de Achados e Perdidos</h1>
 
-    
-<form id="form-cadastro">
-    <h3>Cadastrar novo Item Encontrado</h3>
-     <input type="text" id="titulo" placeholder="Título do item (ex: Garrafa Azul)" required>
-     <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)">
-    <input type="text" id="local_encontrado" placeholder="Local encontrado (ex: Quadra)" required>
-    <input type="date" id="data_encontro" required>
-     <button type="submit">Cadastrar Item</button>
-</form>
+    <!-- Formulário de Cadastro [C - CREATE] -->
+    <form id="form-cadastro">
+        <input type="text" id="titulo" placeholder="Título do item(ex: Garrafa Azul)" required>
+        <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)">
+        <input type="text" id="local_encontrado" placeholder="Local encontrado(ex: Quadra)" required>
+        <input type="date" id="data_encontro" required>
+        <button type="submit">Cadastrar Item</button>
+        
+    </form>
 
-   
-<!--Tabela de listagem [R - Read/ U - UPDATE] / D - DELETE]-->
-  <thead>
-    <tr>
-    <th>ID</th>
-    <th>Título</th>
-    <th>Descrição</th>
-    <th>Local</th>
-    <th>Data</th>
-    <th>Status</th>
-    <th>Ações</th>
-    </tr>
- </thead>
-       
-        <!--JavaScript vai prencher este Toby automaticamente -->
-   <tbody id="tabela-itens"></tbody>
+    <!-- Tabela de Listagem [R - READ / U - UPDATE / D - DELETE] -->
 
- </table>
-<!-- Importa o JavaScript que faz as requisição para o Python-->
-<script src="script.js"></script>
+    <table>
+        <thead>
+            <tr>
+ <!--aqui vai ficar o cabeçalho da tabela -->
+                <th>ID</th>
+                <th>Título</th>
+                <th>Descrição</th>
+                <th>Local</th>
+                <th>Data</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <!-- O JavaScript vai preencher este tbody automaticamente -->
+         <!--aqui a parte da tabela de itens -->
+        <tbody id="tabela-itens"></tbody>
+    </table>
 
-    
+    <!-- Importa o JavaScript que faz as requisições para o Python -->
+     <!-- aqui liga o index.html com o script.js. -->
+    <script src="script.js"></script>
 </body>
 </html>
