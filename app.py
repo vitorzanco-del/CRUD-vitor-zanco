@@ -73,7 +73,7 @@ def devolver_item(id):
 
     conn = conectar()   
     cursor = conn.cursor()
-    
+
 #aqui vai atualizar o status do item para "Devolvido" e registrar quem retirou o item.
     sql = """
         UPDATE itens
@@ -98,6 +98,7 @@ def devolver_item(id):
 def deletar_item(id):
     conn = conectar()
     cursor = conn.cursor()
+    
   # este comando que vai verificar o id e vai excluir.
     sql = "DELETE FROM itens WHERE id = %s"
     cursor.execute(sql, (id,)) # Atenção à vírgula na tupla de 1 elemento: (id,)

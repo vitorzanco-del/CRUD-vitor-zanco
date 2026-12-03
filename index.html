@@ -1,43 +1,27 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--aqui vai ficar o título da página -->
-    <title>Achados e Perdidos - Escola</title>
-    <!--esses comonados são o css é para deixar o site mais bonito vai estilizar o site.-->
-    <style>
-        /* Estilos básicos para o formulário e tabela */
-        body { font-family: Arial, sans-serif; max-width: 900px; margin: 30px auto; padding: 0 15px; }
-        /* Deixa a tabela organizada, com espaço entre os campos e um fundo claro. */
-        form { display: grid; gap: 10px; background: #f4f6f9; padding: 15px; border-radius: 8px; 
-            margin-bottom: 25px; }
-        /*aqui muda o tamnho do botão  */
-        input, button { padding: 8px; font-size: 14px; }
-        /* Deixa o botão com uma cor de fundo azul escuro e texto branco. */
-        button { cursor: pointer; background: #0f2c59; color: white; border: none; border-radius: 4px; 
-        }
+    <title>Achados e Perdidos</title>
+    <link rel="stylesheet" href="style.css">
 
-        table { width: 100%; border-collapse: collapse; }
-        /* Deixa a tabela organizada*/
-        table { width: 100%; border-collapse: collapse; }   
-        /* Adiciona bordas */
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        /* Deixa o cabeçalho da tabela com letras brancas*/
-        th { background: #0f2c59; color: white; }
-    </style>
+   
 </head>
 <body>
+        
     <h1>Sistema de Achados e Perdidos</h1>
 
     <!-- Formulário de Cadastro [C - CREATE] -->
+     <!--aqui vai ficar o formulário de cadastro de todos os itens -->
     <form id="form-cadastro">
-        <input type="text" id="titulo" placeholder="Título do item(ex: Garrafa Azul)" required>
+        <h3>Cadastrar novo item encontrado</h3>
+        <input type="text" id="titulo" placeholder="(ex: Garrafa azul)">
         <input type="text" id="descricao" placeholder="Descrição (cor, marca, detalhes...)">
-        <input type="text" id="local_encontrado" placeholder="Local encontrado(ex: Quadra)" required>
+        <input type="text" id="local_encontrado" placeholder="Local encontrado (ex: Quadra)" required>
         <input type="date" id="data_encontro" required>
         <button type="submit">Cadastrar Item</button>
-        
     </form>
 
     <!-- Tabela de Listagem [R - READ / U - UPDATE / D - DELETE] -->
@@ -45,7 +29,6 @@
     <table>
         <thead>
             <tr>
- <!--aqui vai ficar o cabeçalho da tabela -->
                 <th>ID</th>
                 <th>Título</th>
                 <th>Descrição</th>

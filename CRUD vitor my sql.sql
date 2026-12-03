@@ -1,21 +1,22 @@
--- aqui é o codigo que cria o banco de dados 
-CREATE DATABASE IF NOT EXISTS achados_perdidos;
--- aqui vai usar o banco de dados achados_perdidos
-USE achados_perdidos;
-
--- Aqui tabela para guardar as informações dos itens perdidos.
-CREATE TABLE itens (
-id INT AUTO_INCREMENT PRIMARY KEY,
-titulo VARCHAR(100) NOT NULL,
-descricao TEXT,
-local_encontrado VARCHAR(100) NOT NULL,
-data_encontro DATE NOT NULL,
-status ENUM('Disponivel', 'Devolvido') NOT NULL DEFAULT 'Disponivel',
-retirado_por VARCHAR(100) DEFAULT NULL
+-- aqui vai ser criada a tabela
+create database if not exists achados_perdidos;
+-- aqui vai usar a tabela que criei
+use achados_perdidos;
+-- aqui vai aparecer no site os itens e o local para o usuario prencher e vai guardar as informações
+create table itens (
+	id int auto_increment primary key,
+    titulo varchar(100) not null,
+    descricao text,
+    local_encontrado varchar(100) not null,
+    data_encontro date not null,
+    status enum ('Disponivel', 'Devolvido') not null default 'Disponivel',
+    retirado_por varchar(100) default null
 );
--- Inserido registro inicias para testar a leitura (Read)
--- Colocamos alguns itens de exemplo para testar se o sistema está conseguindo mostrar os cadastros.
-INSERT INTO itens (titulo, descricao, local_encontrado, data_encontro) VALUES
-('Garrafa Térmica Azul', 'Marca Stanley com adesivo de foguete', 'Quadra de Esportes', '2026-11-20'),
-('Caderno de Cálculo', 'Capa preta, espiral, sem nome', 'Laboratório 03', '2026-11-21'),
+
+-- itens a tabela 
+insert into itens (titulo, descricao, local_encontrado, data_encontro) values
+('Garrafa Térmica Azul', 'Marca Stanley com adesivo de foguete', 'Quadra de esportes', '2026-11-20'),
+('Caderno de Cálculo', 'Capa preta, espiral, sem nome', 'laboratório 03', '2026-11-21'),
 ('Casaco Moletom Cinza', 'Tamanho M, encontrado na cadeira', 'Auditório', '2026-11-22');
+
+select * from itens
